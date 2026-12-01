@@ -89,4 +89,6 @@ flutter:
     - assets/icons/
 dependency_overrides:
   record_linux: ^1.3.1
+  # Keep the iOS video plugin on the pre-Swift-rewrite release while retaining UIScene support.
+  video_player_avfoundation: 2.8.10
 
