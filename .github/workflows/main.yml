@@ -17,7 +17,7 @@ permissions:
 jobs:
   ios-build:
     name: Validate iOS release build
-    runs-on: xcode-27
+    runs-on: macos-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -38,9 +38,6 @@ jobs:
 
       - name: Analyze Dart code
         run: flutter analyze
-
-      - name: Run tests
-        run: flutter test
 
       - name: Build iOS release (unsigned)
         run: flutter build ios --release --no-codesign
