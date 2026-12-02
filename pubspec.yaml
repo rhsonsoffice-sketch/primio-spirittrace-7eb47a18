@@ -2,10 +2,11 @@ name: primio_app
 description: A Primio-generated Flutter app
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.8+796144773
 
 environment:
-  sdk: ^3.7.2
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
 
 dependencies:
   flutter:
@@ -34,7 +35,7 @@ dependencies:
   # Navigation (fully cross-platform)
   go_router: ^14.1.4
 
-  # ─── Media (images / video / audio) ───
+  # --- Media (images / video / audio) ---
   image: ^4.5.4
   video_player: ^2.10.0
 
@@ -87,4 +88,3 @@ flutter:
 
   assets:
     - assets/icons/
-
