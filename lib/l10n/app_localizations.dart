@@ -5,6 +5,7 @@ import 'app_strings.dart';
 import 'app_strings_field.dart';
 import 'app_strings_investigation.dart';
 import 'app_strings_pro.dart';
+import 'app_strings_promo.dart';
 
 /// All dictionaries merged per language code, built once at startup.
 /// Split across files purely for readability — lookup order is identical
@@ -16,6 +17,7 @@ final Map<String, Map<String, String>> _merged = () {
     kInvestigationStrings,
     kFieldStrings,
     kProStrings,
+    kPromoStrings,
   ]) {
     source.forEach((code, map) {
       out.putIfAbsent(code, () => <String, String>{}).addAll(map);

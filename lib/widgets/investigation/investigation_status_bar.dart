@@ -92,6 +92,18 @@ class InvestigationStatusBar extends StatelessWidget {
               ),
             ],
           ),
+          if (listening)
+            Padding(
+              padding: const EdgeInsets.only(top: AppTheme.spacingXs),
+              child: Text(
+                context.l10n.t('listeningForResponses'),
+                textAlign: TextAlign.center,
+                style: text.labelSmall?.copyWith(
+                  color: appColors.glowSecondary,
+                  letterSpacing: 1.2,
+                ),
+              ),
+            ),
           if (active && liveText.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: AppTheme.spacingXs),

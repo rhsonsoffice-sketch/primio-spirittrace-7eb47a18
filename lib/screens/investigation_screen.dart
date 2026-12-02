@@ -8,6 +8,9 @@ import '../models/investigation.dart';
 import '../providers/investigation_provider.dart';
 import '../providers/pro_provider.dart';
 import '../providers/trace_field_provider.dart';
+import '../repositories/investigation_repository.dart';
+import '../widgets/common/fade_slide_in.dart';
+import '../widgets/investigation/pro_upgrade_dialog.dart';
 import 'pro_screen.dart';
 import '../widgets/common/pro_lock_card.dart';
 import '../services/audio_service.dart';
@@ -146,6 +149,19 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
     final provider = context.read<InvestigationProvider>();
     final inv = await provider.saveCurrentInvestigation();
     if (!mounted || inv == null) return;
+    final isPro = context.read<ProProvider>().isPro;
+    final repo = context.read<InvestigationRepository>();
+    const upsellFlag = 'pro_upsell_after_first_shown';
+    if (!isPro && !await repo.getFlag(upsellFlag)) {
+      await repo.setFlag(upsellFlag, true);
+      if (!mounted) return;
+      final upgrade = await showProUpgradeDialog(context);
+      if (!mounted) return;
+      if (upgrade) {
+        await openProScreen(context);
+        if (!mounted) return;
+      }
+    }
     context.go('/investigation-summary/${inv.id}');
   }
 
@@ -246,19 +262,23 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
             isActive: isScanning || isBaseline,
             intensity: isScanning ? 1.0 : (isBaseline ? 0.6 : 0.3),
           ),
-          InvestigationStatusBar(
-            status: l10n.t(isScanning
-                ? 'scanning'
-                : isBaseline
-                    ? 'baselineScanTitle'
-                    : 'investigationActive'),
-            active: true,
-            timerLabel: provider.elapsedLabel,
-            liveText: provider.blindMode ? '' : provider.liveText,
-            level: provider.currentLevel,
-            baselineLevel:
-                provider.blindMode ? null : provider.investigation?.baselineLevel,
-            listening: provider.speechAvailable,
+          FadeSlideIn(
+            child: InvestigationStatusBar(
+              status: l10n.t(isScanning
+                  ? 'scanning'
+                  : isBaseline
+                      ? 'baselineScanTitle'
+                      : 'investigationInProgress'),
+              active: true,
+              timerLabel: provider.elapsedLabel,
+              liveText: provider.blindMode ? '' : provider.liveText,
+              level: provider.currentLevel,
+              baselineLevel: provider.blindMode
+                  ? null
+                  : provider.investigation?.baselineLevel,
+              listening:
+                  provider.speechAvailable && (isScanning || isBaseline),
+            ),
           ),
           if (showBaseline || isBaseline)
             Padding(

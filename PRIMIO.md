@@ -49,6 +49,9 @@ A paranormal investigation tool that uses real microphone input and speech recog
 - ProProvider is app-global (main.dart) so the purchase stream is listened to from launch; Pro grants only on purchased/restored stream events, never on a tap or pending/cancelled/error
 - The SharedPreferences flag is only an offline cache; every launch runs restorePurchases (StoreKit 2 current entitlements) and revokes only after a successful refresh that lacks the product
 - No receipt server: entitlement trusts StoreKit's result — fraud-resistant verification would need a backend
+- Conversion journey (approach B): no paywall; Pro is shown on Home, and a single upgrade explanation appears after the first saved investigation for free users, gated by the `pro_upsell_after_first_shown` flag so it never repeats
+- Marketing copy lives in `lib/l10n/app_strings_promo.dart`, merged last so it overrides older Pro wording such as proDesc
+- The investigation mic indicator shows active only while a response window or baseline scan is actually running, never merely because speech is available
 - Pro gates: Trace Memory panel, Pattern/Connections cards, Repeat Test action, Trace Pulse button, case-file export; locks use ProLockCard and openProScreen (Navigator push, so an active investigation survives)
 
 ## Localization
@@ -72,5 +75,6 @@ A paranormal investigation tool that uses real microphone input and speech recog
 - Animated particle background on home screen and sine-wave waveform on investigation screen provide atmosphere without distracting from content
 - All glow effects use box-shadow with the accent colors at low opacity — consistent visual language for "active/detected" states
 - Cards use subtle border glow that intensifies when content is significant (response detected, pattern found)
-- The home hero is an ambient Trace Scanner (radar sweep, rings, wave ring, particles) — it is decorative instrument atmosphere and deliberately never reflects microphone state; the home audio trace is labelled IDLE / MIC NOT ACTIVE because no mic is opened outside an investigation
+- The home hero is an ambient audio waveform (AudioTraceHero) labelled STANDBY · MICROPHONE OFF — radar imagery and "scanner" wording were removed on purpose because the app is audio-based and must never imply it locates spirits; no mic is opened outside an investigation
+- Home identity copy (LISTEN. RECORD. DISCOVER., descriptor, not-a-radar note) lives in app_strings_promo.dart, which also overrides the old statusScanner text
 - Ambient visuals run on repeating AnimationControllers with CustomPaint; all gradients declare explicit stops so they compile under mobile Skia

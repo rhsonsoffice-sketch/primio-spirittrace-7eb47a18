@@ -2,7 +2,7 @@ name: primio_app
 description: A Primio-generated Flutter app
 publish_to: 'none'
 
-version: 1.0.7+13
+version: 1.0.0+1
 
 environment:
   sdk: ^3.7.2
@@ -66,7 +66,7 @@ dependencies:
   # PRIMIO_ADDED: speech_to_text — real-time speech recognition for spirit response detection
   speech_to_text: ^7.0.0
   # PRIMIO_ADDED: record — audio recording during investigation response windows
-  record: ^6.1.2
+  record: ^6.2.1
   # PRIMIO_ADDED: just_audio — playback of recorded investigation audio clips
   just_audio: ^0.9.42
   # PRIMIO_ADDED: sensors_plus — real device motion input for the Trace Field
@@ -84,8 +84,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
   assets:
     - assets/icons/
-dependency_overrides:
-  record_linux: ^1.3.1
 

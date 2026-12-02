@@ -7,13 +7,13 @@ import 'glowing_card.dart';
 
 enum ProMessageTone { info, success, error }
 
-const _benefitKeys = [
-  'proBenefitMemory',
-  'proBenefitPatterns',
-  'proBenefitConnections',
-  'proBenefitRepeat',
-  'proBenefitPulse',
-  'proBenefitCaseFiles',
+const _benefits = <(String, IconData)>[
+  ('proBenefitMemory', Icons.memory),
+  ('proBenefitPatterns', Icons.insights),
+  ('proBenefitConnections', Icons.hub_outlined),
+  ('proBenefitRepeat', Icons.replay),
+  ('proBenefitPulse', Icons.graphic_eq),
+  ('proBenefitCaseFiles', Icons.folder_open),
 ];
 
 class ProPanel extends StatelessWidget {
@@ -90,32 +90,51 @@ class ProPanel extends StatelessWidget {
     };
 
     return GlowingCard(
-      glowColor: appColors.glow,
+      glowColor: appColors.glowSecondary,
       glowIntensity: AppTheme.opacityHint,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           header,
           const SizedBox(height: AppTheme.spacingSm),
+          Text(l10n.t('proTagline'),
+              style: text.titleMedium
+                  ?.copyWith(color: colors.onSurface, letterSpacing: 1.0)),
+          const SizedBox(height: AppTheme.spacingXs),
           Text(l10n.t('proDesc'),
-              style: text.bodySmall?.copyWith(color: colors.onSurface)),
-          const SizedBox(height: AppTheme.spacingSm),
-          for (final key in _benefitKeys)
+              style: text.bodySmall
+                  ?.copyWith(color: appColors.subtleText, height: 1.5)),
+          const SizedBox(height: AppTheme.spacingMd),
+          for (final (key, icon) in _benefits)
             Padding(
-              padding: const EdgeInsets.only(bottom: AppTheme.spacingXs),
+              padding: const EdgeInsets.only(bottom: AppTheme.spacingSm),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.check,
-                      size: AppTheme.iconSm, color: appColors.glowSecondary),
+                  Container(
+                    padding: const EdgeInsets.all(AppTheme.spacingXs),
+                    decoration: BoxDecoration(
+                      color: appColors.glowSecondary
+                          .withValues(alpha: AppTheme.opacityFaint),
+                      borderRadius:
+                          BorderRadius.circular(AppTheme.radiusSmall),
+                    ),
+                    child: Icon(icon,
+                        size: AppTheme.iconSm, color: appColors.glowSecondary),
+                  ),
                   const SizedBox(width: AppTheme.spacingSm),
                   Expanded(child: Text(l10n.t(key), style: text.bodySmall)),
                 ],
               ),
             ),
+          const SizedBox(height: AppTheme.spacingSm),
+          Text(l10n.t('proLifetimeHeadline'),
+              textAlign: TextAlign.center,
+              style: text.labelLarge?.copyWith(
+                  color: appColors.glowSecondary, letterSpacing: 1.2)),
           const SizedBox(height: AppTheme.spacingXs),
-          Text(l10n.t('proLifetime'),
-              style: text.labelSmall?.copyWith(color: appColors.subtleText)),
+          Text(l10n.t('proNoSub'),
+              textAlign: TextAlign.center,
+              style: text.labelSmall?.copyWith(color: appColors.success)),
           const SizedBox(height: AppTheme.spacingMd),
           if (!storeSupported)
             Text(l10n.t('proIosOnly'),
@@ -147,6 +166,7 @@ class ProPanel extends StatelessWidget {
           AppButton(
             label: l10n.t('proUnlockBtn'),
             icon: busy ? Icons.hourglass_top : Icons.lock_open,
+            pulse: !busy,
             onPressed: onBuy,
           ),
           const SizedBox(height: AppTheme.spacingXs),
