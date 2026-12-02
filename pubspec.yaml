@@ -2,10 +2,10 @@ name: primio_app
 description: A Primio-generated Flutter app
 publish_to: 'none'
 
-version: 1.0.7+13
+version: 1.0.7+796144772
 
 environment:
-  sdk: ^3.7.2
+  sdk: ^3.10.0
   flutter: ">=3.38.0"
 
 dependencies:
