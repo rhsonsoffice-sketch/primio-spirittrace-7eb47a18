@@ -2,10 +2,11 @@ name: primio_app
 description: A Primio-generated Flutter app
 publish_to: 'none'
 
-version: 1.0.7+13
+version: 1.0.7+796144773
 
 environment:
-  sdk: ^3.7.2
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
 
 dependencies:
   flutter:
@@ -34,7 +35,7 @@ dependencies:
   # Navigation (fully cross-platform)
   go_router: ^14.1.4
 
-  # ─── Media (images / video / audio) ───
+  # --- Media (images / video / audio) ---
   image: ^4.5.4
   video_player: ^2.10.0
 
@@ -74,7 +75,7 @@ dependencies:
   # PRIMIO_ADDED: flutter_localizations — Material/Cupertino locale data for supported languages
   flutter_localizations:
     sdk: flutter
-  # PRIMIO_ADDED: in_app_purchase — StoreKit lifetime Pro unlock (3.2.3 is the newest release supporting the Flutter 3.32 pin)
+  # PRIMIO_ADDED: in_app_purchase — StoreKit lifetime Pro unlock; kept pinned during the iOS lifecycle repair
   in_app_purchase: ^3.2.3
   # --- PRIMIO_ADDITIONS END ---
 
@@ -88,4 +89,3 @@ flutter:
     - assets/icons/
 dependency_overrides:
   record_linux: ^1.3.1
-
